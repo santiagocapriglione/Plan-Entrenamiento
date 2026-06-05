@@ -1,104 +1,115 @@
 <!DOCTYPE html>
-<!-- saved from url=(0040)file:///Users/jakob/Downloads/index.html -->
+<!-- saved from url=(0042)file:///Users/jakob/Downloads/index_2.html -->
 <html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan de Entrenamiento — Santiago</title>
-<link href="./Plan de Entrenamiento — Santiago_files/css2" rel="stylesheet">
+<link href="./index_files/css2" rel="stylesheet">
 <style>
   :root {
-    --black: #0a0a0a; --dark: #111418; --card: #161b22; --border: #21262d;
-    --accent: #f97316; --accent2: #3b82f6; --accent3: #22c55e;
-    --text: #e6edf3; --muted: #8b949e; --warn: #eab308;
+    --black:#0a0a0a;--dark:#111418;--card:#161b22;--border:#21262d;
+    --accent:#f97316;--accent2:#3b82f6;--accent3:#22c55e;
+    --text:#e6edf3;--muted:#8b949e;--warn:#eab308;
   }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--black); color:var(--text); font-family:'DM Sans',sans-serif; min-height:100vh; overflow-x:hidden; }
-  body::before { content:''; position:fixed; inset:0; background:radial-gradient(ellipse at 20% 20%,rgba(249,115,22,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(59,130,246,.05) 0%,transparent 60%); pointer-events:none; z-index:0; }
-  .container { max-width:1100px; margin:0 auto; padding:0 20px; position:relative; z-index:1; }
-  header { padding:48px 0 32px; border-bottom:1px solid var(--border); margin-bottom:40px; }
-  .header-inner { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-  .header-title h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(52px,8vw,96px); letter-spacing:2px; line-height:.9; }
-  .header-title h1 span { color:var(--accent); }
-  .header-title p { margin-top:10px; color:var(--muted); font-size:14px; letter-spacing:.5px; font-weight:300; }
-  .header-stats { display:flex; gap:24px; flex-wrap:wrap; }
-  .stat { text-align:center; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 20px; min-width:90px; }
-  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--accent); line-height:1; }
-  .stat-label { font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase; letter-spacing:1px; }
-  .tabs-nav { display:flex; gap:8px; margin-bottom:32px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; }
-  .tabs-nav::-webkit-scrollbar { display:none; }
-  .tab-btn { flex-shrink:0; padding:10px 20px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:all .2s; white-space:nowrap; }
-  .tab-btn:hover { border-color:var(--accent); color:var(--text); }
-  .tab-btn.active { background:var(--accent); border-color:var(--accent); color:white; }
-  .tab-btn .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
-  .tab-content { display:none; animation:fadeIn .3s ease; }
-  .tab-content.active { display:block; }
-  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-  .day-header { display:flex; align-items:center; gap:16px; margin-bottom:28px; flex-wrap:wrap; }
-  .day-badge { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:2px; padding:6px 14px; border-radius:6px; }
-  .day-title { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:1px; }
-  .day-meta { font-size:13px; color:var(--muted); }
-  .dur { margin-left:auto; display:flex; align-items:center; gap:6px; background:rgba(249,115,22,.1); border:1px solid rgba(249,115,22,.3); padding:6px 14px; border-radius:20px; font-size:13px; color:var(--accent); font-weight:500; }
-  .section-label { font-size:10px; text-transform:uppercase; letter-spacing:2px; color:var(--muted); margin-bottom:12px; margin-top:28px; display:flex; align-items:center; gap:8px; }
-  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
-  .exercise-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
-  .exercise-card { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; transition:border-color .2s,transform .2s; position:relative; }
-  .exercise-card:hover { border-color:var(--accent); transform:translateY(-2px); }
-  .ex-img { width:100%; height:160px; object-fit:cover; display:block; background:var(--dark); }
-  .ex-placeholder { width:100%; height:160px; background:linear-gradient(135deg,#1a1f2e,#0d1117); display:flex; align-items:center; justify-content:center; font-size:40px; }
-  .exercise-body { padding:16px; }
-  .exercise-num { font-family:'Bebas Neue',sans-serif; font-size:11px; letter-spacing:2px; color:var(--muted); margin-bottom:4px; }
-  .exercise-name { font-weight:700; font-size:15px; margin-bottom:6px; line-height:1.3; }
-  .exercise-machine { font-size:12px; color:var(--muted); margin-bottom:10px; font-style:italic; }
-  .exercise-sets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-  .chip { font-size:12px; padding:4px 10px; border-radius:20px; font-weight:500; background:rgba(249,115,22,.1); border:1px solid rgba(249,115,22,.25); color:var(--accent); }
-  .chip.b { background:rgba(59,130,246,.1); border-color:rgba(59,130,246,.25); color:var(--accent2); }
-  .chip.g { background:rgba(34,197,94,.1); border-color:rgba(34,197,94,.25); color:var(--accent3); }
-  .exercise-tip { font-size:12px; color:var(--muted); line-height:1.5; border-top:1px solid var(--border); padding-top:10px; }
-  .muscle-tag { position:absolute; top:10px; right:10px; background:rgba(10,10,10,.85); backdrop-filter:blur(4px); border:1px solid var(--border); border-radius:6px; font-size:10px; padding:3px 8px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
-  .info-card { border-radius:14px; padding:20px 24px; margin-bottom:20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
-  .info-icon { font-size:36px; flex-shrink:0; }
-  .info-title { font-weight:700; font-size:16px; margin-bottom:4px; }
-  .info-desc { font-size:13px; color:var(--muted); line-height:1.5; }
-  .info-badge { margin-left:auto; font-family:'Bebas Neue',sans-serif; font-size:28px; white-space:nowrap; }
-  .focus-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
-  .tag { font-size:12px; padding:5px 12px; border-radius:20px; border:1px solid; font-weight:500; }
-  .tag.o { background:rgba(249,115,22,.08); border-color:rgba(249,115,22,.3); color:var(--accent); }
-  .tag.y { background:rgba(234,179,8,.08); border-color:rgba(234,179,8,.3); color:var(--warn); }
-  .tag.b { background:rgba(59,130,246,.08); border-color:rgba(59,130,246,.3); color:var(--accent2); }
-  .tag.g { background:rgba(34,197,94,.08); border-color:rgba(34,197,94,.3); color:var(--accent3); }
-  .tag.p { background:rgba(168,85,247,.08); border-color:rgba(168,85,247,.3); color:#a855f7; }
-  .tips-box { background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0 12px 12px 0; padding:16px 20px; margin-top:28px; }
-  .tips-title { font-weight:700; font-size:14px; margin-bottom:10px; color:var(--accent); }
-  .tips-list { list-style:none; }
-  .tips-list li { font-size:13px; color:var(--muted); padding:4px 0; display:flex; gap:8px; }
-  .tips-list li::before { content:'→'; color:var(--accent); flex-shrink:0; }
-  .week-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin-bottom:40px; }
-  .week-day { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px 8px; text-align:center; cursor:pointer; transition:all .2s; }
-  .week-day:hover,.week-day.active-day { border-color:var(--accent); background:rgba(249,115,22,.08); }
-  .wd-name { font-size:10px; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:6px; }
-  .wd-icon { font-size:20px; margin-bottom:4px; }
-  .wd-label { font-size:10px; color:var(--muted); line-height:1.3; }
-  .alert-box { background:rgba(249,115,22,.06); border:1px solid rgba(249,115,22,.2); border-radius:12px; padding:14px 18px; margin-bottom:20px; font-size:13px; color:var(--muted); line-height:1.6; }
-  .alert-box strong { color:var(--accent); }
-  .rest-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:40px; text-align:center; }
-  .rest-icon { font-size:60px; margin-bottom:16px; }
-  .rest-title { font-family:'Bebas Neue',sans-serif; font-size:36px; margin-bottom:8px; }
-  .rest-desc { font-size:14px; color:var(--muted); max-width:420px; margin:0 auto; line-height:1.7; }
-  .timeline { position:relative; padding-left:24px; }
-  .timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:2px; background:var(--border); }
-  .tl-item { position:relative; margin-bottom:18px; padding-bottom:18px; border-bottom:1px solid var(--border); }
-  .tl-item:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
-  .tl-dot { position:absolute; left:-20px; top:4px; width:14px; height:14px; border-radius:50%; border:2px solid var(--accent); background:var(--black); }
-  .tl-time { font-size:11px; font-weight:700; letter-spacing:1px; margin-bottom:4px; }
-  .tl-label { font-weight:600; font-size:14px; margin-bottom:2px; }
-  .tl-sub { font-size:12px; color:var(--muted); }
-  .prog-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:16px; }
-  .prog-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
-  .prog-muscle { font-weight:700; font-size:13px; margin-bottom:6px; }
-  .prog-bg { height:4px; background:var(--border); border-radius:2px; overflow:hidden; }
-  .prog-fill { height:100%; border-radius:2px; transition:width 1s ease; }
-  .prog-sub { font-size:11px; color:var(--muted); margin-top:6px; }
-  @media(max-width:600px){ .exercise-grid{grid-template-columns:1fr} .week-grid{grid-template-columns:repeat(4,1fr)} .header-stats{gap:12px} }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(249,115,22,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(59,130,246,.05) 0%,transparent 60%);pointer-events:none;z-index:0;}
+  .container{max-width:1100px;margin:0 auto;padding:0 20px;position:relative;z-index:1;}
+  header{padding:48px 0 32px;border-bottom:1px solid var(--border);margin-bottom:40px;}
+  .header-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  .header-title h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,8vw,96px);letter-spacing:2px;line-height:.9;}
+  .header-title h1 span{color:var(--accent);}
+  .header-title p{margin-top:10px;color:var(--muted);font-size:14px;letter-spacing:.5px;font-weight:300;}
+  .header-stats{display:flex;gap:24px;flex-wrap:wrap;}
+  .stat{text-align:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 20px;min-width:90px;}
+  .stat-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--accent);line-height:1;}
+  .stat-label{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;}
+  .tabs-nav{display:flex;gap:8px;margin-bottom:32px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
+  .tabs-nav::-webkit-scrollbar{display:none;}
+  .tab-btn{flex-shrink:0;padding:10px 20px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;}
+  .tab-btn:hover{border-color:var(--accent);color:var(--text);}
+  .tab-btn.active{background:var(--accent);border-color:var(--accent);color:white;}
+  .tab-btn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;}
+  .tab-content{display:none;animation:fadeIn .3s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .day-header{display:flex;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap;}
+  .day-badge{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;padding:6px 14px;border-radius:6px;}
+  .day-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;}
+  .day-meta{font-size:13px;color:var(--muted);}
+  .dur{margin-left:auto;display:flex;align-items:center;gap:6px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);padding:6px 14px;border-radius:20px;font-size:13px;color:var(--accent);font-weight:500;}
+  .section-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:12px;margin-top:28px;display:flex;align-items:center;gap:8px;}
+  .section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+  .exercise-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+  .exercise-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s;position:relative;}
+  .exercise-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .ex-img{width:100%;height:160px;object-fit:cover;display:block;background:var(--dark);}
+  .ex-placeholder{width:100%;height:160px;background:linear-gradient(135deg,#1a1f2e,#0d1117);display:flex;align-items:center;justify-content:center;font-size:40px;}
+  .exercise-body{padding:16px;}
+  .exercise-num{font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:2px;color:var(--muted);margin-bottom:4px;}
+  .exercise-name{font-weight:700;font-size:15px;margin-bottom:6px;line-height:1.3;}
+  .exercise-machine{font-size:12px;color:var(--muted);margin-bottom:10px;font-style:italic;}
+  .exercise-sets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .chip{font-size:12px;padding:4px 10px;border-radius:20px;font-weight:500;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.25);color:var(--accent);}
+  .chip.b{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);color:var(--accent2);}
+  .chip.g{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25);color:var(--accent3);}
+  .exercise-tip{font-size:12px;color:var(--muted);line-height:1.5;border-top:1px solid var(--border);padding-top:10px;margin-top:4px;}
+  .muscle-tag{position:absolute;top:10px;right:10px;background:rgba(10,10,10,.85);backdrop-filter:blur(4px);border:1px solid var(--border);border-radius:6px;font-size:10px;padding:3px 8px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+
+  /* PESO INPUT */
+  .peso-box{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+  .peso-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);white-space:nowrap;}
+  .peso-input{background:var(--dark);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;padding:6px 10px;width:80px;text-align:center;transition:border-color .2s;outline:none;}
+  .peso-input:focus{border-color:var(--accent);}
+  .peso-input::placeholder{color:var(--border);font-weight:400;}
+  .peso-unit{font-size:12px;color:var(--muted);}
+  .peso-saved{font-size:11px;color:var(--accent3);opacity:0;transition:opacity .3s;margin-left:4px;}
+  .peso-saved.show{opacity:1;}
+
+  .info-card{border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .info-icon{font-size:36px;flex-shrink:0;}
+  .info-title{font-weight:700;font-size:16px;margin-bottom:4px;}
+  .info-desc{font-size:13px;color:var(--muted);line-height:1.5;}
+  .info-badge{margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:28px;white-space:nowrap;}
+  .focus-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+  .tag{font-size:12px;padding:5px 12px;border-radius:20px;border:1px solid;font-weight:500;}
+  .tag.o{background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.3);color:var(--accent);}
+  .tag.y{background:rgba(234,179,8,.08);border-color:rgba(234,179,8,.3);color:var(--warn);}
+  .tag.b{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.3);color:var(--accent2);}
+  .tag.g{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3);color:var(--accent3);}
+  .tag.p{background:rgba(168,85,247,.08);border-color:rgba(168,85,247,.3);color:#a855f7;}
+  .tips-box{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:16px 20px;margin-top:28px;}
+  .tips-title{font-weight:700;font-size:14px;margin-bottom:10px;color:var(--accent);}
+  .tips-list{list-style:none;}
+  .tips-list li{font-size:13px;color:var(--muted);padding:4px 0;display:flex;gap:8px;}
+  .tips-list li::before{content:'→';color:var(--accent);flex-shrink:0;}
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:40px;}
+  .week-day{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;cursor:pointer;transition:all .2s;}
+  .week-day:hover,.week-day.active-day{border-color:var(--accent);background:rgba(249,115,22,.08);}
+  .wd-name{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:6px;}
+  .wd-icon{font-size:20px;margin-bottom:4px;}
+  .wd-label{font-size:10px;color:var(--muted);line-height:1.3;}
+  .alert-box{background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2);border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:13px;color:var(--muted);line-height:1.6;}
+  .alert-box strong{color:var(--accent);}
+  .rest-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:40px;text-align:center;}
+  .rest-icon{font-size:60px;margin-bottom:16px;}
+  .rest-title{font-family:'Bebas Neue',sans-serif;font-size:36px;margin-bottom:8px;}
+  .rest-desc{font-size:14px;color:var(--muted);max-width:420px;margin:0 auto;line-height:1.7;}
+  .timeline{position:relative;padding-left:24px;}
+  .timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--border);}
+  .tl-item{position:relative;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+  .tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .tl-dot{position:absolute;left:-20px;top:4px;width:14px;height:14px;border-radius:50%;border:2px solid var(--accent);background:var(--black);}
+  .tl-time{font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:4px;}
+  .tl-label{font-weight:600;font-size:14px;margin-bottom:2px;}
+  .tl-sub{font-size:12px;color:var(--muted);}
+  .prog-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px;}
+  .prog-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;}
+  .prog-muscle{font-weight:700;font-size:13px;margin-bottom:6px;}
+  .prog-bg{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+  .prog-fill{height:100%;border-radius:2px;transition:width 1s ease;}
+  .prog-sub{font-size:11px;color:var(--muted);margin-top:6px;}
+  @media(max-width:600px){.exercise-grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(4,1fr)}.header-stats{gap:12px}}
 </style>
 </head>
 <body>
@@ -142,7 +153,6 @@
 <!-- RESUMEN -->
 <div id="tab-resumen" class="tab-content active">
   <div class="day-header"><div class="day-title">SEMANA DEFINITIVA</div></div>
-
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;">
     <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;">
       <div class="section-label" style="margin-top:0">Estructura</div>
@@ -151,7 +161,7 @@
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent3)"></div><div class="tl-time" style="color:var(--accent3)">MARTES · RUNNING</div><div class="tl-label">Trote al colegio y vuelta</div><div class="tl-sub">~25–35 min · zona 2</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent3)"></div><div class="tl-time" style="color:var(--accent3)">MIÉRCOLES · RUNNING + FUNCIONAL</div><div class="tl-label">Trote mañana + clase funcional</div><div class="tl-sub">Día aeróbico doble</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent)"></div><div class="tl-time" style="color:var(--accent)">JUEVES · GYM A — primera hora</div><div class="tl-label">Espalda + Hombros + Abdomen</div><div class="tl-sub">45–50 min · directo al gym</div></div>
-        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent2)"></div><div class="tl-time" style="color:var(--accent2)">VIERNES · GYM B</div><div class="tl-label">Brazos + Piernas + Core</div><div class="tl-sub">50–55 min · Megatlon</div></div>
+        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent2)"></div><div class="tl-time" style="color:var(--accent2)">VIERNES · GYM B</div><div class="tl-label">Pecho + Brazos + Piernas + Core</div><div class="tl-sub">55 min · Megatlon</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--muted)"></div><div class="tl-time" style="color:var(--muted)">SÁBADO · REEMPLAZO</div><div class="tl-label">GYM B si no fuiste el viernes</div><div class="tl-sub">No obligatorio</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--muted)"></div><div class="tl-time" style="color:var(--muted)">DOMINGO · DESCANSO</div><div class="tl-label">Recuperación completa</div><div class="tl-sub">El músculo crece acá</div></div>
       </div>
@@ -159,18 +169,18 @@
     <div style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;">
       <div class="section-label" style="margin-top:0">Por qué funciona este orden</div>
       <div style="display:flex;flex-direction:column;gap:14px;margin-top:12px;">
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🧘</span><div><div style="font-weight:700;font-size:13px;">Lunes — Yoga</div><div style="font-size:12px;color:var(--muted);">Activa el core profundo y moviliza hombros justo antes de los dos días de gym. Arrancás la semana sin trauma articular.</div></div></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏃🏃</span><div><div style="font-weight:700;font-size:13px;">Martes y miércoles — Running</div><div style="font-size:12px;color:var(--muted);">Dos días aeróbicos seguidos. El cuerpo está activo pero sin carga de fuerza. Llega al gym del jueves recuperado.</div></div></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏋️</span><div><div style="font-weight:700;font-size:13px;">Jueves — GYM A (espalda)</div><div style="font-size:12px;color:var(--muted);">Primera hora = pico de testosterona matutina. Entrás fresco, sin nada encima. Ideal para el trabajo pesado de espalda.</div></div></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏋️</span><div><div style="font-weight:700;font-size:13px;">Viernes — GYM B (brazos)</div><div style="font-size:12px;color:var(--muted);">24 horas de recuperación desde GYM A. Los brazos no participaron el jueves — llegan frescos.</div></div></div>
-        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">💤</span><div><div style="font-weight:700;font-size:13px;">Sábado y domingo — Descanso</div><div style="font-size:12px;color:var(--muted);">Cinco días de actividad seguidos. El fin de semana es recuperación real — lo que hace que el ciclo siguiente funcione.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🧘</span><div><div style="font-weight:700;font-size:13px;">Lunes — Yoga</div><div style="font-size:12px;color:var(--muted);">Activa el core profundo y moviliza hombros antes del gym. Arrancás sin trauma articular.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏃🏃</span><div><div style="font-weight:700;font-size:13px;">Mar y Mié — Running</div><div style="font-size:12px;color:var(--muted);">Dos días aeróbicos seguidos. Sin carga de fuerza — llegás al gym del jueves recuperado y fresco.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏋️</span><div><div style="font-weight:700;font-size:13px;">Jueves — GYM A (espalda)</div><div style="font-size:12px;color:var(--muted);">Primera hora = pico de testosterona matutina. Entrás fresco. Ideal para el trabajo pesado de espalda.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">🏋️</span><div><div style="font-weight:700;font-size:13px;">Viernes — GYM B (pecho + brazos)</div><div style="font-size:12px;color:var(--muted);">24h desde GYM A. Pecho y brazos no participaron el jueves — llegan 100% frescos.</div></div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start;"><span style="font-size:18px;flex-shrink:0">💤</span><div><div style="font-weight:700;font-size:13px;">Fin de semana — Descanso</div><div style="font-size:12px;color:var(--muted);">5 días de actividad. El fin de semana es recuperación real y síntesis muscular.</div></div></div>
       </div>
     </div>
   </div>
-
   <div class="section-label">Músculos trabajados por semana</div>
   <div class="prog-row">
     <div class="prog-item"><div class="prog-muscle">Espalda (dorsal)</div><div class="prog-bg"><div class="prog-fill" style="width: 90%; background: var(--accent);"></div></div><div class="prog-sub">GYM A + funcional</div></div>
+    <div class="prog-item"><div class="prog-muscle">Pecho</div><div class="prog-bg"><div class="prog-fill" style="width: 75%; background: rgb(236, 72, 153);"></div></div><div class="prog-sub">GYM B viernes</div></div>
     <div class="prog-item"><div class="prog-muscle">Hombros</div><div class="prog-bg"><div class="prog-fill" style="width: 80%; background: var(--accent2);"></div></div><div class="prog-sub">GYM A + funcional</div></div>
     <div class="prog-item"><div class="prog-muscle">Bíceps</div><div class="prog-bg"><div class="prog-fill" style="width: 70%; background: rgb(168, 85, 247);"></div></div><div class="prog-sub">GYM B viernes</div></div>
     <div class="prog-item"><div class="prog-muscle">Tríceps</div><div class="prog-bg"><div class="prog-fill" style="width: 70%; background: var(--warn);"></div></div><div class="prog-sub">GYM B viernes</div></div>
@@ -189,7 +199,7 @@
   <div class="focus-row"><span class="tag y">Core profundo</span><span class="tag g">Movilidad</span><span class="tag p">Activación suave</span></div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(234,179,8,.08),transparent);border:1px solid rgba(234,179,8,.2);">
     <div class="info-icon">🧘</div>
-    <div><div class="info-title">Clase de Yoga o Pilates</div><div class="info-desc">Arrancar la semana con yoga es una elección inteligente. El cuerpo viene del descanso del fin de semana. En lugar de golpearlo de entrada, lo activás progresivamente. La movilidad de hombros y la activación del core de hoy mejoran directamente la calidad del gym del jueves.</div></div>
+    <div><div class="info-title">Clase de Yoga o Pilates</div><div class="info-desc">Arrancar la semana con yoga es inteligente. La movilidad de hombros y la activación del core de hoy mejoran directamente la calidad del gym del jueves.</div></div>
     <div class="info-badge" style="color:var(--warn);">🌿</div>
   </div>
   <div class="tips-box" style="border-left-color:var(--warn)">
@@ -197,7 +207,7 @@
     <ul class="tips-list">
       <li>Activa el sistema nervioso parasimpático — bajás el cortisol del "lunes laboral".</li>
       <li>El core profundo (transverso) que activás acá protege la espalda en el gym del jueves.</li>
-      <li>La movilidad de hombros mejora directamente el jalón y el remo del GYM A.</li>
+      <li>La movilidad de hombros mejora el jalón y el remo del GYM A.</li>
       <li>Psicológicamente: arrancás la semana con logro, sin trauma físico.</li>
     </ul>
   </div>
@@ -213,15 +223,14 @@
   <div class="focus-row"><span class="tag g">Cardio zona 2</span><span class="tag g">Anti-stress</span></div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(34,197,94,.1),transparent);border:1px solid rgba(34,197,94,.3);">
     <div class="info-icon">🏃</div>
-    <div><div class="info-title">Trote al colegio y vuelta</div><div class="info-desc">Ritmo cómodo, conversacional. Zona 2: podés hablar sin ahogarte. No es sprint — es regulación del sistema nervioso, control del cortisol y boost de endorfinas para arrancar el día en la oficina.</div></div>
+    <div><div class="info-title">Trote al colegio y vuelta</div><div class="info-desc">Ritmo cómodo, conversacional. Zona 2: podés hablar sin ahogarte. Regulación del sistema nervioso, control del cortisol y boost de endorfinas para arrancar el día en la oficina.</div></div>
     <div class="info-badge">🧠</div>
   </div>
   <div class="tips-box" style="border-left-color:var(--accent3)">
     <div class="tips-title" style="color:var(--accent3)">💡 Claves del running matutino</div>
     <ul class="tips-list">
       <li>Ritmo zona 2: podés mantener conversación. No es competencia.</li>
-      <li>Escuchá un podcast o música — hace el recorrido placentero y constante.</li>
-      <li>Este es el día de menor carga de la semana. Los músculos descansan del yoga del lunes.</li>
+      <li>Escuchá un podcast o música — hace el recorrido más placentero.</li>
       <li>Llegás a la oficina con endorfinas — eso vale más que cualquier café.</li>
     </ul>
   </div>
@@ -235,7 +244,7 @@
     <div class="dur" style="color:var(--accent3);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.08);">⏱ Doble sesión</div>
   </div>
   <div class="focus-row"><span class="tag g">Running</span><span class="tag p">Funcional</span><span class="tag g">Aeróbico puro</span></div>
-  <div class="alert-box"><strong>📍 Este día está bien armado:</strong> Running mañana + funcional son complementarios. Sin gym de fuerza — la espalda y los hombros tienen este día para recuperarse antes del GYM A del jueves. Es el día aeróbico más completo de la semana.</div>
+  <div class="alert-box"><strong>📍 Día perfecto:</strong> Running mañana + funcional, sin gym de fuerza. La espalda y hombros tienen este día para recuperarse antes del GYM A del jueves.</div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(34,197,94,.08),transparent);border:1px solid rgba(34,197,94,.2);">
     <div class="info-icon">🏃</div>
     <div><div class="info-title">Mañana — Trote al colegio y vuelta</div><div class="info-desc">Segundo trote semanal. Ritmo suave — hoy tenés funcional después. No te fundas en el running.</div></div>
@@ -243,15 +252,15 @@
   </div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(249,115,22,.08));border:1px solid rgba(168,85,247,.2);">
     <div class="info-icon">⚡</div>
-    <div><div class="info-title">Clase de Funcional</div><div class="info-desc">Full body, circuitos de fuerza + cardio. No cambies nada del programa del profesor. Es la sesión más completa e intensa junto con el gym del viernes. Dejate llevar.</div></div>
+    <div><div class="info-title">Clase de Funcional</div><div class="info-desc">Full body, circuitos de fuerza + cardio. No cambies nada del programa del profesor. Dejate llevar.</div></div>
     <div class="info-badge" style="color:#a855f7;">~50 MIN</div>
   </div>
   <div class="tips-box" style="border-left-color:var(--accent3)">
-    <div class="tips-title" style="color:var(--accent3)">💡 Cómo manejás el día doble</div>
+    <div class="tips-title" style="color:var(--accent3)">💡 Día doble — cómo manejarlo</div>
     <ul class="tips-list">
-      <li>Running: no apurés sabiendo que tenés funcional. Zona 2 cómoda.</li>
-      <li>Comé algo con proteína + carbohidratos entre las dos sesiones (yogur + fruta, arroz con algo).</li>
-      <li>En funcional: si el profe da opción de alta intensidad, tomala — el running ya calentó el cuerpo.</li>
+      <li>Running: no apurés, zona 2 cómoda.</li>
+      <li>Comé algo con proteína + carbohidratos entre las dos sesiones.</li>
+      <li>En funcional: si el profe da opción de alta intensidad, tomala.</li>
       <li>Hidratate bien entre las dos sesiones.</li>
     </ul>
   </div>
@@ -265,17 +274,16 @@
     <div class="dur">⏱ 45–50 min</div>
   </div>
   <div class="focus-row"><span class="tag o">Espalda</span><span class="tag o">Hombros</span><span class="tag y">Abdomen</span></div>
-
   <div class="info-card" style="background:linear-gradient(135deg,rgba(249,115,22,.08),transparent);border:1px solid rgba(249,115,22,.2);">
     <div class="info-icon">🔥</div>
-    <div><div class="info-title">Primera hora = momento ideal para fuerza</div><div class="info-desc">El pico de testosterona matutina es real. Entrás fresco, sin nada encima, sin el desgaste del día laboral. Es el mejor momento para el trabajo pesado de espalda. Entrada en calor: 5 min de bici o elíptica a ritmo moderado.</div></div>
+    <div><div class="info-title">Primera hora = momento ideal para fuerza</div><div class="info-desc">Pico de testosterona matutina. Entrás fresco, sin el desgaste del día. Entrada en calor: 5 min de bici o elíptica.</div></div>
     <div class="info-badge">5 MIN CALOR</div>
   </div>
 
-  <div class="section-label">Bloque A — Espalda (volumen principal)</div>
+  <div class="section-label">Bloque A — Espalda</div>
   <div class="exercise-grid">
     <div class="exercise-card">
-      <img class="ex-img" src="./Plan de Entrenamiento — Santiago_files/Lat-Pulldown-Machine-Thumbnail.jpg" alt="Jalón" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+      <img class="ex-img" src="./index_files/Lat-Pulldown-Machine-Thumbnail.jpg" alt="Jalón" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
       <div class="ex-placeholder" style="display: flex;">🏋️</div>
       <div class="muscle-tag">Dorsal</div>
       <div class="exercise-body">
@@ -284,10 +292,16 @@
         <div class="exercise-machine">🔧 Máquina lat pulldown / polea alta</div>
         <div class="exercise-sets"><span class="chip">4 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
         <div class="exercise-tip">Agarre medio-amplio, pecho afuera, bajá hasta la clavícula. Rey del ensanchamiento de espalda.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-01" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
-      <img class="ex-img" src="./Plan de Entrenamiento — Santiago_files/seated-cable-row.jpg" alt="Remo cable" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
+      <img class="ex-img" src="./index_files/seated-cable-row.jpg" alt="Remo" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
       <div class="ex-placeholder" style="display: flex;">🏋️</div>
       <div class="muscle-tag">Romboides</div>
       <div class="exercise-body">
@@ -296,6 +310,12 @@
         <div class="exercise-machine">🔧 Máquina de remo / seated cable row</div>
         <div class="exercise-sets"><span class="chip">4 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
         <div class="exercise-tip">Codos pegados al cuerpo. Apretá la espalda al final. No rotes el torso.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-02" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
@@ -306,12 +326,18 @@
         <div class="exercise-name">Face pull con cuerda en polea alta</div>
         <div class="exercise-machine">🔧 Polea alta con accesorio de cuerda</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">15 reps</span><span class="chip b">45 seg descanso</span></div>
-        <div class="exercise-tip">Tirá hacia la cara separando los pulgares atrás. Trabaja deltoides posterior y mejora postura. Muy subestimado.</div>
+        <div class="exercise-tip">Tirá hacia la cara separando los pulgares atrás. Trabaja deltoides posterior y mejora postura.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-03" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="section-label">Bloque B — Hombros (marcación)</div>
+  <div class="section-label">Bloque B — Hombros</div>
   <div class="exercise-grid">
     <div class="exercise-card">
       <div class="ex-placeholder">💪</div>
@@ -321,7 +347,13 @@
         <div class="exercise-name">Press militar en máquina o mancuernas</div>
         <div class="exercise-machine">🔧 Máquina shoulder press / mancuernas en banco</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">No bloqueés los codos. Controlá la bajada. Base para ganar volumen en el hombro.</div>
+        <div class="exercise-tip">No bloqueés los codos. Controlá la bajada.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-04" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
@@ -332,7 +364,13 @@
         <div class="exercise-name">Elevaciones laterales en cable (unilateral)</div>
         <div class="exercise-machine">🔧 Polea baja con asa / mancuernas</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12–15 reps</span><span class="chip b">45 seg descanso</span></div>
-        <div class="exercise-tip">En cable es superior: tensión constante en todo el rango. Codo ligeramente flexionado, hasta altura del hombro.</div>
+        <div class="exercise-tip">Tensión constante en todo el rango. Codo ligeramente flexionado, hasta altura del hombro.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-05" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
@@ -347,7 +385,7 @@
         <div class="exercise-name">Plancha isométrica frontal</div>
         <div class="exercise-machine">🔧 Mat / suelo</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip g">40–60 seg</span><span class="chip b">30 seg descanso</span></div>
-        <div class="exercise-tip">Glúteos apretados, no dejes caer la cadera. Respirá normal. Simple y devastador.</div>
+        <div class="exercise-tip">Glúteos apretados, no dejes caer la cadera. Respirá normal.</div>
       </div>
     </div>
     <div class="exercise-card">
@@ -359,6 +397,12 @@
         <div class="exercise-machine">🔧 Polea media con asa</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12 reps / lado</span><span class="chip b">30 seg descanso</span></div>
         <div class="exercise-tip">Empujá al frente y resistí la rotación. Define cintura y fortalece core profundo.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-a-07" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
@@ -379,113 +423,204 @@
 <div id="tab-viernes" class="tab-content">
   <div class="day-header">
     <span class="day-badge" style="background:rgba(59,130,246,.15);color:var(--accent2);border:1px solid rgba(59,130,246,.3);">VIERNES</span>
-    <div><div class="day-title">GYM B — BRAZOS + PIERNAS + CORE</div><div class="day-meta">Megatlon Olivos o Palermo</div></div>
-    <div class="dur" style="color:var(--accent2);border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08);">⏱ 50–55 min</div>
+    <div><div class="day-title">GYM B — PECHO + BRAZOS + PIERNAS + CORE</div><div class="day-meta">Megatlon Olivos o Palermo</div></div>
+    <div class="dur" style="color:var(--accent2);border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08);">⏱ 55 min</div>
   </div>
-  <div class="focus-row"><span class="tag o">Bíceps</span><span class="tag o">Tríceps</span><span class="tag b">Piernas</span><span class="tag y">Core</span></div>
+  <div class="focus-row"><span class="tag p">Pecho</span><span class="tag o">Bíceps</span><span class="tag o">Tríceps</span><span class="tag b">Piernas</span><span class="tag y">Core</span></div>
 
   <div class="info-card" style="background:linear-gradient(135deg,rgba(59,130,246,.08),transparent);border:1px solid rgba(59,130,246,.2);">
     <div class="info-icon">🔥</div>
-    <div><div class="info-title">Entrada en calor — 5 min</div><div class="info-desc">Bici o elíptica moderada + rotaciones de codos y hombros. 24 horas de recuperación desde el GYM A — los brazos llegan frescos porque no participaron el jueves.</div></div>
+    <div><div class="info-title">Entrada en calor — 5 min</div><div class="info-desc">Bici o elíptica + rotaciones de hombros y codos. Pecho y brazos no participaron el jueves — llegan 100% frescos.</div></div>
     <div class="info-badge" style="color:var(--accent2);">5 MIN</div>
   </div>
 
-  <div class="section-label">Bloque A — Bíceps</div>
+  <div class="section-label">Bloque A — Pecho</div>
+  <div class="exercise-grid">
+    <div class="exercise-card">
+      <div class="ex-placeholder">🏋️</div>
+      <div class="muscle-tag">Pecho completo</div>
+      <div class="exercise-body">
+        <div class="exercise-num">01 / PRESS DE BANCO PLANO</div>
+        <div class="exercise-name">Press de banco plano con barra o mancuernas</div>
+        <div class="exercise-machine">🔧 Banco plano + barra libre / mancuernas</div>
+        <div class="exercise-sets"><span class="chip">4 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
+        <div class="exercise-tip">Bajá controlado hasta rozar el pecho, empujá fuerte. Con mancuernas: mayor rango de movimiento.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-01" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="ex-placeholder">🏋️</div>
+      <div class="muscle-tag">Pecho superior</div>
+      <div class="exercise-body">
+        <div class="exercise-num">02 / PRESS INCLINADO</div>
+        <div class="exercise-name">Press de banco inclinado con mancuernas</div>
+        <div class="exercise-machine">🔧 Banco inclinado 30–45° + mancuernas</div>
+        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
+        <div class="exercise-tip">Trabaja la porción clavicular — la que más llena visualmente. No subas más de 45° o se convierte en hombros.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-02" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
+      </div>
+    </div>
+    <div class="exercise-card">
+      <div class="ex-placeholder">🦅</div>
+      <div class="muscle-tag">Apertura</div>
+      <div class="exercise-body">
+        <div class="exercise-num">03 / APERTURAS</div>
+        <div class="exercise-name">Aperturas (flyes) en banco plano</div>
+        <div class="exercise-machine">🔧 Banco plano + mancuernas / máquina pec deck</div>
+        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12–15 reps</span><span class="chip b">45 seg descanso</span></div>
+        <div class="exercise-tip">Peso liviano, enfocate en el estiramiento. Codo ligeramente flexionado. No es un ejercicio de fuerza máxima.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-03" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-label">Bloque B — Bíceps</div>
   <div class="exercise-grid">
     <div class="exercise-card">
       <div class="ex-placeholder">💪</div>
       <div class="muscle-tag">Bíceps</div>
       <div class="exercise-body">
-        <div class="exercise-num">01 / CURL EN CABLE</div>
+        <div class="exercise-num">04 / CURL EN CABLE</div>
         <div class="exercise-name">Curl de bíceps en polea baja (barra EZ)</div>
         <div class="exercise-machine">🔧 Polea baja con barra EZ o recta</div>
-        <div class="exercise-sets"><span class="chip">4 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">Codos fijos a los costados. Apretá el bíceps arriba. No swingues el torso — todo brazo.</div>
+        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
+        <div class="exercise-tip">Codos fijos a los costados. Apretá el bíceps arriba. No swingues el torso.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-04" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
       <div class="ex-placeholder">💪</div>
       <div class="muscle-tag">Bíceps largo</div>
       <div class="exercise-body">
-        <div class="exercise-num">02 / CURL SCOTT</div>
+        <div class="exercise-num">05 / CURL SCOTT</div>
         <div class="exercise-name">Curl concentrado en banco predicador</div>
         <div class="exercise-machine">🔧 Máquina Scott / banco predicador</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">Aísla el bíceps eliminando el swing. Bajá lento en 3 segundos — la excéntrica construye volumen.</div>
+        <div class="exercise-tip">Aísla el bíceps. Bajá lento en 3 segundos — la excéntrica construye volumen.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-05" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="section-label">Bloque B — Tríceps</div>
+  <div class="section-label">Bloque C — Tríceps</div>
   <div class="exercise-grid">
     <div class="exercise-card">
       <div class="ex-placeholder">💪</div>
       <div class="muscle-tag">Tríceps</div>
       <div class="exercise-body">
-        <div class="exercise-num">03 / PUSHDOWN EN CABLE</div>
+        <div class="exercise-num">06 / PUSHDOWN EN CABLE</div>
         <div class="exercise-name">Press tríceps en polea alta (cuerda)</div>
         <div class="exercise-machine">🔧 Polea alta con cuerda</div>
-        <div class="exercise-sets"><span class="chip">4 series</span><span class="chip">12–15 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">Separá las manos al final para mayor contracción. Codos fijos a los costados del torso.</div>
+        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12–15 reps</span><span class="chip b">60 seg descanso</span></div>
+        <div class="exercise-tip">Separá las manos al final para mayor contracción. Codos fijos a los costados.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-06" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
       <div class="ex-placeholder">💪</div>
       <div class="muscle-tag">Tríceps largo</div>
       <div class="exercise-body">
-        <div class="exercise-num">04 / EXTENSIÓN OVERHEAD</div>
+        <div class="exercise-num">07 / EXTENSIÓN OVERHEAD</div>
         <div class="exercise-name">Extensión de tríceps sobre cabeza en cable</div>
         <div class="exercise-machine">🔧 Polea baja con cuerda (de pie, de espaldas)</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">10–12 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">Estira la cabeza larga del tríceps — la porción más voluminosa. Codos al techo, sin moverlos.</div>
+        <div class="exercise-tip">Estira la cabeza larga del tríceps — la más voluminosa. Codos al techo, sin moverlos.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-07" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="section-label">Bloque C — Tren inferior</div>
+  <div class="section-label">Bloque D — Tren inferior</div>
   <div class="exercise-grid">
     <div class="exercise-card">
       <div class="ex-placeholder">🦵</div>
       <div class="muscle-tag">Cuáds / Glúteos</div>
       <div class="exercise-body">
-        <div class="exercise-num">05 / PRENSA</div>
+        <div class="exercise-num">08 / PRENSA</div>
         <div class="exercise-name">Prensa de piernas (leg press)</div>
         <div class="exercise-machine">🔧 Máquina leg press inclinada</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12–15 reps</span><span class="chip b">60 seg descanso</span></div>
         <div class="exercise-tip">Pies al ancho de hombros. No bloqueés las rodillas. Bajá hasta 90° y empujá fuerte.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-08" min="0" max="999" step="5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
     <div class="exercise-card">
       <div class="ex-placeholder">🦵</div>
       <div class="muscle-tag">Isquios</div>
       <div class="exercise-body">
-        <div class="exercise-num">06 / CURL DE ISQUIOS</div>
+        <div class="exercise-num">09 / CURL DE ISQUIOS</div>
         <div class="exercise-name">Curl de isquiotibiales acostado</div>
         <div class="exercise-machine">🔧 Máquina lying leg curl</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">12 reps</span><span class="chip b">60 seg descanso</span></div>
-        <div class="exercise-tip">Previene lesiones de running. Equilibra el trabajo de cuáds. Enfocate en la contracción.</div>
+        <div class="exercise-tip">Previene lesiones de running. Equilibra el trabajo de cuáds.</div>
+        <div class="peso-box">
+          <span class="peso-label">Carga</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="gym-b-09" min="0" max="999" step="2.5">
+          <span class="peso-unit">kg</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="section-label">Bloque D — Core</div>
+  <div class="section-label">Bloque E — Core</div>
   <div class="exercise-grid">
     <div class="exercise-card">
-      <div class="ex-placeholder">🧱</div>
+      <div class="ex-placeholder">⚙️</div>
       <div class="muscle-tag">Recto abdominal</div>
       <div class="exercise-body">
-        <div class="exercise-num">07 / CRUNCH EN POLEA</div>
-        <div class="exercise-name">Crunch con polea alta (cuerda, de rodillas)</div>
-        <div class="exercise-machine">🔧 Polea alta con cuerda</div>
-        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">15–20 reps</span><span class="chip b">30 seg descanso</span></div>
-        <div class="exercise-tip">Más efectivo que el crunch en el suelo: resistencia progresiva. Curvá la columna flexionando el abdomen.</div>
+        <div class="exercise-num">10 / RUEDA ABDOMINAL</div>
+        <div class="exercise-name">Ab wheel rollout</div>
+        <div class="exercise-machine">🔧 Rueda abdominal — Megatlon la tiene</div>
+        <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">8–12 reps</span><span class="chip b">45 seg descanso</span></div>
+        <div class="exercise-tip">De rodillas, rodá hacia adelante hasta casi tocar el suelo y volvé sin caer. Si no llegás al suelo, llegá hasta donde el core aguante sin colapsar la cadera.</div>
       </div>
     </div>
     <div class="exercise-card">
       <div class="ex-placeholder">🧱</div>
       <div class="muscle-tag">Oblicuos</div>
       <div class="exercise-body">
-        <div class="exercise-num">08 / PLANCHA LATERAL</div>
+        <div class="exercise-num">11 / PLANCHA LATERAL</div>
         <div class="exercise-name">Plancha lateral isométrica</div>
         <div class="exercise-machine">🔧 Mat / suelo</div>
         <div class="exercise-sets"><span class="chip">2 series</span><span class="chip g">30–40 seg / lado</span><span class="chip b">20 seg descanso</span></div>
@@ -498,11 +633,12 @@
     <div class="tips-title" style="color:var(--accent2)">📋 Tiempo total — GYM B</div>
     <ul class="tips-list">
       <li>Entrada en calor: 5 min</li>
-      <li>Bloque A (bíceps): ~12 min</li>
-      <li>Bloque B (tríceps): ~12 min</li>
-      <li>Bloque C (piernas): ~16 min</li>
-      <li>Bloque D (core): ~10 min</li>
-      <li>Total: <strong style="color:var(--accent2)">50–55 minutos</strong></li>
+      <li>Bloque A (pecho): ~16 min</li>
+      <li>Bloque B (bíceps): ~10 min</li>
+      <li>Bloque C (tríceps): ~10 min</li>
+      <li>Bloque D (piernas): ~12 min</li>
+      <li>Bloque E (core): ~7 min</li>
+      <li>Total: <strong style="color:var(--accent2)">~55 minutos</strong></li>
     </ul>
   </div>
 </div>
@@ -516,7 +652,7 @@
   </div>
   <div class="info-card" style="background:var(--card);border:1px solid var(--border);">
     <div class="info-icon">🔄</div>
-    <div><div class="info-title">¿Fuiste al gym el viernes?</div><div class="info-desc"><strong style="color:var(--accent3)">Sí →</strong> Descansá el sábado. Ya hiciste tu semana completa.<br><strong style="color:var(--accent)">No →</strong> Hacé el GYM B hoy. Mismo programa: brazos + piernas + core. 50–55 min.</div></div>
+    <div><div class="info-title">¿Fuiste al gym el viernes?</div><div class="info-desc"><strong style="color:var(--accent3)">Sí →</strong> Descansá el sábado. Ya hiciste tu semana completa.<br><strong style="color:var(--accent)">No →</strong> Hacé el GYM B hoy. Mismo programa: pecho + brazos + piernas + core. Los pesos ya están guardados.</div></div>
   </div>
   <div class="tips-box">
     <div class="tips-title">💡 Regla simple</div>
@@ -538,7 +674,7 @@
   <div class="rest-card">
     <div class="rest-icon">🌿</div>
     <div class="rest-title">EL MÚSCULO CRECE ACÁ</div>
-    <div class="rest-desc">Hiciste yoga, dos runnings, funcional y dos días de gym. Cinco sesiones.<br><br>El domingo es donde el cuerpo sintetiza proteínas, repara fibras y consolida las adaptaciones de toda la semana.<br><br><strong style="color:var(--accent)">Parque, asado, nene, lo que sea. Sin culpa.</strong></div>
+    <div class="rest-desc">Yoga, dos runnings, funcional y dos días de gym. Cinco sesiones.<br><br>El domingo el cuerpo sintetiza proteínas, repara fibras y consolida las adaptaciones de toda la semana.<br><br><strong style="color:var(--accent)">Parque, asado, nene, lo que sea. Sin culpa.</strong></div>
   </div>
 </div>
 
@@ -546,25 +682,49 @@
 </div>
 
 <script>
-function openTab(id){
-  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
-  document.querySelectorAll('.week-day').forEach(el=>el.classList.remove('active-day'));
-  const tab=document.getElementById('tab-'+id);
-  if(tab) tab.classList.add('active');
-  document.querySelectorAll('.tab-btn').forEach(btn=>{
-    if(btn.getAttribute('onclick')&&btn.getAttribute('onclick').includes("'"+id+"'")) btn.classList.add('active');
+// Cargar pesos guardados al iniciar
+function loadPesos() {
+  document.querySelectorAll('.peso-input').forEach(input => {
+    const key = 'peso_' + input.dataset.key;
+    const saved = localStorage.getItem(key);
+    if (saved !== null) input.value = saved;
   });
-  const days=['lunes','martes','miercoles','jueves','viernes','sabado','domingo'];
-  const idx=days.indexOf(id);
-  if(idx>=0) document.querySelectorAll('.week-day')[idx]?.classList.add('active-day');
 }
-setTimeout(()=>{
-  document.querySelectorAll('.prog-fill').forEach(bar=>{
-    const w=bar.style.width; bar.style.width='0';
-    requestAnimationFrame(()=>{ setTimeout(()=>bar.style.width=w,50); });
+
+// Guardar peso cuando cambia
+document.querySelectorAll('.peso-input').forEach(input => {
+  input.addEventListener('change', function() {
+    const key = 'peso_' + this.dataset.key;
+    localStorage.setItem(key, this.value);
+    // Mostrar feedback "guardado"
+    const savedMsg = this.parentElement.querySelector('.peso-saved');
+    savedMsg.classList.add('show');
+    setTimeout(() => savedMsg.classList.remove('show'), 2000);
   });
-},100);
+});
+
+function openTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.week-day').forEach(el => el.classList.remove('active-day'));
+  const tab = document.getElementById('tab-' + id);
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes("'" + id + "'")) btn.classList.add('active');
+  });
+  const days = ['lunes','martes','miercoles','jueves','viernes','sabado','domingo'];
+  const idx = days.indexOf(id);
+  if (idx >= 0) document.querySelectorAll('.week-day')[idx]?.classList.add('active-day');
+}
+
+setTimeout(() => {
+  document.querySelectorAll('.prog-fill').forEach(bar => {
+    const w = bar.style.width; bar.style.width = '0';
+    requestAnimationFrame(() => { setTimeout(() => bar.style.width = w, 50); });
+  });
+}, 100);
+
+loadPesos();
 </script>
 
 
