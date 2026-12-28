@@ -988,7 +988,7 @@ loadPesos();
     const hoy = pesoActual(k);
     const base = getJSON('plan_base_' + k);
     if (hoy === null || !base) {
-      return `<div class="goal-row">${img}<div><div class="goal-name">${ex.n}</div><div class="goal-empty">Cargá tu ${k === 'cinta-15' ? 'distancia' : 'carga'} en el ejercicio y acá aparece tu meta a 4, 8 y 12 semanas.</div></div></div>`;
+      return `<div class="goal-row">${img}<div><div class="goal-name">${ex.n}</div><div class="goal-empty">Anotá tu ${k === 'cinta-15' ? 'distancia' : 'carga'} en el ejercicio y acá aparece tu meta a 4, 8 y 12 semanas.</div></div></div>`;
     }
     const m = metas(k, base.kg);
     const pct = m[2] > base.kg ? Math.max(0, Math.min(1, (hoy - base.kg) / (m[2] - base.kg))) : 1;
@@ -1020,7 +1020,7 @@ loadPesos();
       if (fijo) { el.innerHTML = `🎯 Meta: 4 sem <b>${fijo.m[0]}</b> · 8 sem <b>${fijo.m[1]}</b> · 12 sem <b>${fijo.m[2]}</b>`; return; }
       if (!EX[k]) return;
       const hoy = pesoActual(k), base = getJSON('plan_base_' + k);
-      if (hoy === null || !base) { el.innerHTML = '🎯 Cargá el dato y te calculo la meta a 4, 8 y 12 semanas.'; return; }
+      if (hoy === null || !base) { el.innerHTML = '🎯 Anotá tu carga y te calculo la meta a 4, 8 y 12 semanas.'; return; }
       const m = metas(k, base.kg), u = EX[k].u || 'kg';
       const pct = m[2] > base.kg ? Math.max(0, Math.min(1, (hoy - base.kg) / (m[2] - base.kg))) : 1;
       el.innerHTML = `🎯 Meta: 4 sem <b>${fmt(m[0], k)}</b> · 8 sem <b>${fmt(m[1], k)}</b> · 12 sem <b>${fmt(m[2], k)}</b> ${u}` +
