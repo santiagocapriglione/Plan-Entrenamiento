@@ -4,7 +4,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Plan de Entrenamiento — Santiago</title>
-<link href="./index_files/css2" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --black:#0a0a0a;--dark:#111418;--card:#161b22;--border:#21262d;
@@ -109,6 +110,39 @@
   .prog-bg{height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
   .prog-fill{height:100%;border-radius:2px;transition:width 1s ease;}
   .prog-sub{font-size:11px;color:var(--muted);margin-top:6px;}
+  /* FOTOS */
+  .ex-media{position:relative;width:100%;height:190px;background:#000;overflow:hidden;cursor:pointer;}
+  .ex-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .ex-media.anim .f2{animation:frame 3.2s ease-in-out infinite;}
+  .ex-media.paused .f2{animation-play-state:paused;}
+  @keyframes frame{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+  .ex-placeholder{display:none}
+  /* METAS EN TARJETA */
+  .meta-line{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5;}
+  .meta-line:empty{display:none;}
+  .meta-line b{color:var(--text);font-weight:700;}
+  .meta-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:6px;}
+  .meta-bar span{display:block;height:100%;background:var(--accent3);border-radius:2px;}
+  /* OBJETIVOS */
+  .goal-head{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+  .goal-chk{flex:1;min-width:120px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+  .goal-chk.now{border-color:var(--accent);}
+  .goal-chk .gc-t{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);line-height:1;}
+  .goal-chk .gc-s{font-size:11px;color:var(--muted);margin-top:4px;}
+  .goal-list{display:flex;flex-direction:column;gap:10px;}
+  .goal-row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;}
+  .goal-row img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:#000;}
+  .goal-name{font-weight:700;font-size:14px;margin-bottom:6px;}
+  .goal-steps{display:flex;gap:6px;flex-wrap:wrap;}
+  .gs{font-size:12px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--muted);white-space:nowrap;}
+  .gs b{color:var(--text);}
+  .gs.hoy{border-color:rgba(249,115,22,.4);color:var(--accent);}
+  .gs.ok{border-color:rgba(34,197,94,.4);color:var(--accent3);}
+  .goal-empty{font-size:12px;color:var(--muted);font-style:italic;}
+  .btn-reset{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:8px;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;}
+  .btn-reset:hover{border-color:var(--accent);color:var(--text);}
+  .credits{font-size:11px;color:var(--muted);text-align:center;margin-top:40px;line-height:1.6;}
+  .credits a{color:var(--muted);}
   @media(max-width:600px){.exercise-grid{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(4,1fr)}.header-stats{gap:12px}}
 </style>
 </head>
@@ -123,7 +157,7 @@
     </div>
     <div class="header-stats">
       <div class="stat"><div class="stat-num">2</div><div class="stat-label">Días gym</div></div>
-      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Días running</div></div>
+      <div class="stat"><div class="stat-num">15'</div><div class="stat-label">Cinta / gym</div></div>
       <div class="stat"><div class="stat-num">45<span style="font-size:18px">-55</span></div><div class="stat-label">Min / gym</div></div>
     </div>
   </div>
@@ -141,6 +175,7 @@
 
 <div class="tabs-nav">
   <button class="tab-btn active" onclick="openTab(&#39;resumen&#39;)"><span class="dot" style="background:#f97316"></span>Resumen</button>
+  <button class="tab-btn" onclick="openTab(&#39;objetivos&#39;)"><span class="dot" style="background:#22c55e"></span>🎯 Objetivos 12 semanas</button>
   <button class="tab-btn" onclick="openTab(&#39;lunes&#39;)"><span class="dot" style="background:#eab308"></span>Lun — Yoga</button>
   <button class="tab-btn" onclick="openTab(&#39;martes&#39;)"><span class="dot" style="background:#22c55e"></span>Mar — Running</button>
   <button class="tab-btn" onclick="openTab(&#39;miercoles&#39;)"><span class="dot" style="background:#22c55e"></span>Mié — Running + Funcional</button>
@@ -158,10 +193,10 @@
       <div class="section-label" style="margin-top:0">Estructura</div>
       <div class="timeline" style="margin-top:12px;">
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--warn)"></div><div class="tl-time" style="color:var(--warn)">LUNES · YOGA / PILATES</div><div class="tl-label">Movilidad + core profundo</div><div class="tl-sub">Arranque suave, activa sin cargar</div></div>
-        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent3)"></div><div class="tl-time" style="color:var(--accent3)">MARTES · RUNNING</div><div class="tl-label">Trote al colegio y vuelta</div><div class="tl-sub">~25–35 min · zona 2</div></div>
+        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent3)"></div><div class="tl-time" style="color:var(--accent3)">MARTES · RUNNING</div><div class="tl-label">Trote corto al colegio y vuelta</div><div class="tl-sub">~10–15 min · zona 2 (ahora queda más cerca)</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent3)"></div><div class="tl-time" style="color:var(--accent3)">MIÉRCOLES · RUNNING + FUNCIONAL</div><div class="tl-label">Trote mañana + clase funcional</div><div class="tl-sub">Día aeróbico doble</div></div>
-        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent)"></div><div class="tl-time" style="color:var(--accent)">JUEVES · GYM A — primera hora</div><div class="tl-label">Espalda + Hombros + Abdomen</div><div class="tl-sub">45–50 min · directo al gym</div></div>
-        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent2)"></div><div class="tl-time" style="color:var(--accent2)">VIERNES · GYM B</div><div class="tl-label">Pecho + Brazos + Piernas + Core</div><div class="tl-sub">55 min · Megatlon</div></div>
+        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent)"></div><div class="tl-time" style="color:var(--accent)">JUEVES · GYM A — primera hora</div><div class="tl-label">Espalda + Hombros + Abdomen</div><div class="tl-sub">~50 min · incluye 15 min de cinta</div></div>
+        <div class="tl-item"><div class="tl-dot" style="border-color:var(--accent2)"></div><div class="tl-time" style="color:var(--accent2)">VIERNES · GYM B</div><div class="tl-label">Pecho + Brazos + Piernas + Core</div><div class="tl-sub">~55 min · incluye 15 min de cinta</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--muted)"></div><div class="tl-time" style="color:var(--muted)">SÁBADO · REEMPLAZO</div><div class="tl-label">GYM B si no fuiste el viernes</div><div class="tl-sub">No obligatorio</div></div>
         <div class="tl-item"><div class="tl-dot" style="border-color:var(--muted)"></div><div class="tl-time" style="color:var(--muted)">DOMINGO · DESCANSO</div><div class="tl-label">Recuperación completa</div><div class="tl-sub">El músculo crece acá</div></div>
       </div>
@@ -185,7 +220,41 @@
     <div class="prog-item"><div class="prog-muscle">Bíceps</div><div class="prog-bg"><div class="prog-fill" style="width: 70%; background: rgb(168, 85, 247);"></div></div><div class="prog-sub">GYM B viernes</div></div>
     <div class="prog-item"><div class="prog-muscle">Tríceps</div><div class="prog-bg"><div class="prog-fill" style="width: 70%; background: var(--warn);"></div></div><div class="prog-sub">GYM B viernes</div></div>
     <div class="prog-item"><div class="prog-muscle">Abdomen / Core</div><div class="prog-bg"><div class="prog-fill" style="width: 90%; background: var(--accent3);"></div></div><div class="prog-sub">GYM A + B + yoga + funcional</div></div>
-    <div class="prog-item"><div class="prog-muscle">Aeróbico / Stress</div><div class="prog-bg"><div class="prog-fill" style="width: 95%; background: var(--accent3);"></div></div><div class="prog-sub">Running x2 + funcional</div></div>
+    <div class="prog-item"><div class="prog-muscle">Aeróbico / Stress</div><div class="prog-bg"><div class="prog-fill" style="width: 95%; background: var(--accent3);"></div></div><div class="prog-sub">Cinta en gym x2 + trotes cortos + funcional</div></div>
+  </div>
+</div>
+
+
+<!-- OBJETIVOS -->
+<div id="tab-objetivos" class="tab-content">
+  <div class="day-header">
+    <span class="day-badge" style="background:rgba(34,197,94,.15);color:var(--accent3);border:1px solid rgba(34,197,94,.3);">PLAN 12 SEMANAS</span>
+    <div><div class="day-title">OBJETIVOS Y PROYECCIÓN</div><div class="day-meta">Calculado con tus pesos cargados · se actualiza solo</div></div>
+  </div>
+  <div class="alert-box"><strong>Orientativo.</strong> Las metas salen de tus cargas actuales y de entrenar cada grupo una vez por semana (GYM A y GYM B). Si una semana no llegás, no pasa nada: la meta te sirve de referencia, no de obligación. Ante dolor o molestia, no subas.</div>
+
+  <div id="goal-status" class="goal-head"></div>
+
+  <div class="tips-box" style="margin-top:0;margin-bottom:24px;">
+    <div class="tips-title">📈 Cómo subir de carga (doble progresión)</div>
+    <ul class="tips-list">
+      <li>Cuando hacés todas las series en el tope de repeticiones (ej. 4×12) con buena técnica, la semana siguiente subís un escalón.</li>
+      <li>Al subir, volvés al piso del rango (ej. 4×10) y vas subiendo repeticiones de nuevo.</li>
+      <li>Escalón: 2,5 kg en máquinas y barra, 1 kg en mancuernas livianas, 5 kg en prensa.</li>
+      <li>Cada vez que cambiás un peso en la app queda registrado con la fecha.</li>
+    </ul>
+  </div>
+
+  <div class="section-label">GYM A — Espalda + Hombros + Abdomen</div>
+  <div class="goal-list" id="goals-a"></div>
+  <div class="section-label">GYM B — Pecho + Brazos + Piernas + Core</div>
+  <div class="goal-list" id="goals-b"></div>
+  <div class="section-label">Carrera y core (sin peso)</div>
+  <div class="goal-list" id="goals-otros"></div>
+
+  <div style="margin-top:24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+    <button class="btn-reset" onclick="resetPlan()">↺ Empezar un plan nuevo desde mis pesos de hoy</button>
+    <span style="font-size:12px;color:var(--muted)">Usalo al terminar las 12 semanas. Tus pesos no se borran.</span>
   </div>
 </div>
 
@@ -218,12 +287,12 @@
   <div class="day-header">
     <span class="day-badge" style="background:rgba(34,197,94,.15);color:var(--accent3);border:1px solid rgba(34,197,94,.3);">MARTES</span>
     <div><div class="day-title">RUNNING — COLEGIO IDA Y VUELTA</div><div class="day-meta">Aeróbico anti-stress · al aire libre</div></div>
-    <div class="dur" style="color:var(--accent3);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.08);">⏱ ~25–35 min</div>
+    <div class="dur" style="color:var(--accent3);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.08);">⏱ ~10–15 min</div>
   </div>
   <div class="focus-row"><span class="tag g">Cardio zona 2</span><span class="tag g">Anti-stress</span></div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(34,197,94,.1),transparent);border:1px solid rgba(34,197,94,.3);">
     <div class="info-icon">🏃</div>
-    <div><div class="info-title">Trote al colegio y vuelta</div><div class="info-desc">Ritmo cómodo, conversacional. Zona 2: podés hablar sin ahogarte. Regulación del sistema nervioso, control del cortisol y boost de endorfinas para arrancar el día en la oficina.</div></div>
+    <div><div class="info-title">Trote corto al colegio y vuelta</div><div class="info-desc">Desde la mudanza el recorrido es más corto: lo que falta de carrera lo sumás con los 15 min de cinta del jueves y el viernes. Ritmo cómodo, conversacional. Zona 2: podés hablar sin ahogarte. Regulación del sistema nervioso, control del cortisol y boost de endorfinas para arrancar el día en la oficina.</div></div>
     <div class="info-badge">🧠</div>
   </div>
   <div class="tips-box" style="border-left-color:var(--accent3)">
@@ -247,8 +316,8 @@
   <div class="alert-box"><strong>📍 Día perfecto:</strong> Running mañana + funcional, sin gym de fuerza. La espalda y hombros tienen este día para recuperarse antes del GYM A del jueves.</div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(34,197,94,.08),transparent);border:1px solid rgba(34,197,94,.2);">
     <div class="info-icon">🏃</div>
-    <div><div class="info-title">Mañana — Trote al colegio y vuelta</div><div class="info-desc">Segundo trote semanal. Ritmo suave — hoy tenés funcional después. No te fundas en el running.</div></div>
-    <div class="info-badge">~30 MIN</div>
+    <div><div class="info-title">Mañana — Trote al colegio y vuelta</div><div class="info-desc">Segundo trote semanal, ahora más corto. Ritmo suave — hoy tenés funcional después.</div></div>
+    <div class="info-badge">~10–15 MIN</div>
   </div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(249,115,22,.08));border:1px solid rgba(168,85,247,.2);">
     <div class="info-icon">⚡</div>
@@ -276,15 +345,14 @@
   <div class="focus-row"><span class="tag o">Espalda</span><span class="tag o">Hombros</span><span class="tag y">Abdomen</span></div>
   <div class="info-card" style="background:linear-gradient(135deg,rgba(249,115,22,.08),transparent);border:1px solid rgba(249,115,22,.2);">
     <div class="info-icon">🔥</div>
-    <div><div class="info-title">Primera hora = momento ideal para fuerza</div><div class="info-desc">Pico de testosterona matutina. Entrás fresco, sin el desgaste del día. Entrada en calor: 5 min de bici o elíptica.</div></div>
-    <div class="info-badge">5 MIN CALOR</div>
+    <div><div class="info-title">Primera hora = momento ideal para fuerza</div><div class="info-desc">Entrás fresco, sin el desgaste del día. Entrada en calor: <strong>5 min de cinta</strong> (trote suave), que ya cuentan para tu carrera.</div></div>
+    <div class="info-badge">5 MIN CINTA</div>
   </div>
 
   <div class="section-label">Bloque A — Espalda</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <img class="ex-img" src="./index_files/Lat-Pulldown-Machine-Thumbnail.jpg" alt="Jalón" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
-      <div class="ex-placeholder" style="display: flex;">🏋️</div>
+    <div class="exercise-card" data-ex="gym-a-01">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-01-0.jpg" alt="Jalón frontal en polea alta: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-01-1.jpg" alt="Jalón frontal en polea alta: posición final" loading="lazy"></div>
       <div class="muscle-tag">Dorsal</div>
       <div class="exercise-body">
         <div class="exercise-num">01 / JALÓN AL PECHO</div>
@@ -297,12 +365,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-01" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-a-01"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <img class="ex-img" src="./index_files/seated-cable-row.jpg" alt="Remo" onerror="this.style.display=&#39;none&#39;;this.nextElementSibling.style.display=&#39;flex&#39;" style="display: none;">
-      <div class="ex-placeholder" style="display: flex;">🏋️</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-a-02">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-02-0.jpg" alt="Remo sentado en polea baja (mango neutro): posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-02-1.jpg" alt="Remo sentado en polea baja (mango neutro): posición final" loading="lazy"></div>
       <div class="muscle-tag">Romboides</div>
       <div class="exercise-body">
         <div class="exercise-num">02 / REMO EN CABLE</div>
@@ -315,11 +383,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-02" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-a-02"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">🤸</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-a-03">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-03-0.jpg" alt="Face pull con cuerda en polea alta: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-03-1.jpg" alt="Face pull con cuerda en polea alta: posición final" loading="lazy"></div>
       <div class="muscle-tag">Post. hombro</div>
       <div class="exercise-body">
         <div class="exercise-num">03 / FACE PULL</div>
@@ -332,15 +401,16 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-03" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-a-03"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque B — Hombros</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    <div class="exercise-card" data-ex="gym-a-04">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-04-0.jpg" alt="Press militar en máquina o mancuernas: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-04-1.jpg" alt="Press militar en máquina o mancuernas: posición final" loading="lazy"></div>
       <div class="muscle-tag">Deltoides ant</div>
       <div class="exercise-body">
         <div class="exercise-num">04 / PRESS DE HOMBROS</div>
@@ -353,11 +423,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-04" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-a-04"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-a-05">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-05-0.jpg" alt="Elevaciones laterales en cable (unilateral): posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-05-1.jpg" alt="Elevaciones laterales en cable (unilateral): posición final" loading="lazy"></div>
       <div class="muscle-tag">Deltoides lat</div>
       <div class="exercise-body">
         <div class="exercise-num">05 / ELEVACIONES LATERALES</div>
@@ -370,26 +441,29 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-05" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-a-05"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque C — Abdomen</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">🧱</div>
+    <div class="exercise-card" data-ex="gym-a-06">
+      <div class="ex-media"><img src="img/ejercicios/gym-a-06-1.jpg" alt="Plancha isométrica frontal" loading="lazy"></div>
       <div class="muscle-tag">Core</div>
       <div class="exercise-body">
         <div class="exercise-num">06 / PLANCHA</div>
         <div class="exercise-name">Plancha isométrica frontal</div>
         <div class="exercise-machine">🔧 Mat / suelo</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip g">40–60 seg</span><span class="chip b">30 seg descanso</span></div>
-        <div class="exercise-tip">Glúteos apretados, no dejes caer la cadera. Respirá normal.</div>
+        <div class="exercise-tip">Glúteos apretados, no dejes caer la cadera. Respirá normal.
+        <div class="meta-line" data-meta="gym-a-06"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">⚡</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-a-07">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-a-07-0.jpg" alt="Pallof press en polea media: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-a-07-1.jpg" alt="Pallof press en polea media: posición final" loading="lazy"></div>
       <div class="muscle-tag">Oblicuos</div>
       <div class="exercise-body">
         <div class="exercise-num">07 / PALLOF PRESS</div>
@@ -402,19 +476,53 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-a-07" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
+        <div class="meta-line" data-meta="gym-a-07"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Cinta — 15 min (jueves)</div>
+  <div class="exercise-grid">
+    <div class="exercise-card" data-ex="cinta-15">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/cinta-0.jpg" alt="Trote en cinta" loading="lazy"><img class="f2" src="img/ejercicios/cinta-1.jpg" alt="Trote en cinta" loading="lazy"></div>
+      <div class="muscle-tag">Aeróbico</div>
+      <div class="exercise-body">
+        <div class="exercise-num">CINTA / 5 + 10 MIN</div>
+        <div class="exercise-name">Trote en cinta: 5 min al entrar + 10 min al final</div>
+        <div class="exercise-machine">🔧 Cinta · reemplaza la bici de la entrada en calor</div>
+        <div class="exercise-sets"><span class="chip g">5 min suave</span><span class="chip g">10 min zona 2</span><span class="chip b">1% inclinación</span></div>
+        <div class="exercise-tip">Los primeros 5 min son la entrada en calor. Los 10 del final, a ritmo de charla. Anotá los km totales de los 15 min: es lo que vas a ir subiendo.</div>
+        <div class="peso-box">
+          <span class="peso-label">Distancia</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="cinta-15" min="0" max="10" step="0.1">
+          <span class="peso-unit">km en 15'</span>
+          <span class="peso-saved">✓ guardado</span>
         </div>
+        <div class="meta-line" data-meta="cinta-15"></div>
       </div>
     </div>
   </div>
 
   <div class="tips-box">
+    <div class="tips-title">⏱ Cómo entran los 15 min de cinta sin sumar tiempo</div>
+    <ul class="tips-list">
+      <li>La bici de la entrada en calor pasa a ser cinta: 5 min.</li>
+      <li>Superserie 1: press de hombros + plancha (hacés la plancha en el descanso del press).</li>
+      <li>Superserie 2: elevaciones laterales + pallof press, alternados sin descanso extra.</li>
+      <li>Con eso ahorrás ~10 min, que son los 10 min de cinta del final.</li>
+    </ul>
+  </div>
+
+  <div class="tips-box">
     <div class="tips-title">📋 Tiempo total — GYM A</div>
     <ul class="tips-list">
-      <li>Entrada en calor: 5 min</li>
+      <li>Cinta entrada en calor: 5 min</li>
       <li>Bloque A (espalda): ~18 min</li>
-      <li>Bloque B (hombros): ~12 min</li>
-      <li>Bloque C (abdomen): ~10 min</li>
-      <li>Total: <strong style="color:var(--accent)">45–50 minutos</strong></li>
+      <li>Hombros + abdomen en superseries: ~14 min</li>
+      <li>Cinta final: 10 min</li>
+      <li>Total: <strong style="color:var(--accent)">~50 minutos</strong></li>
     </ul>
   </div>
 </div>
@@ -430,14 +538,14 @@
 
   <div class="info-card" style="background:linear-gradient(135deg,rgba(59,130,246,.08),transparent);border:1px solid rgba(59,130,246,.2);">
     <div class="info-icon">🔥</div>
-    <div><div class="info-title">Entrada en calor — 5 min</div><div class="info-desc">Bici o elíptica + rotaciones de hombros y codos. Pecho y brazos no participaron el jueves — llegan 100% frescos.</div></div>
+    <div><div class="info-title">Entrada en calor — 5 min de cinta</div><div class="info-desc">Trote suave en cinta + rotaciones de hombros y codos. Pecho y brazos no participaron el jueves — llegan 100% frescos.</div></div>
     <div class="info-badge" style="color:var(--accent2);">5 MIN</div>
   </div>
 
   <div class="section-label">Bloque A — Pecho</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">🏋️</div>
+    <div class="exercise-card" data-ex="gym-b-01">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-01-0.jpg" alt="Press de banco plano con barra o mancuernas: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-01-1.jpg" alt="Press de banco plano con barra o mancuernas: posición final" loading="lazy"></div>
       <div class="muscle-tag">Pecho completo</div>
       <div class="exercise-body">
         <div class="exercise-num">01 / PRESS DE BANCO PLANO</div>
@@ -450,11 +558,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-01" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-01"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">🏋️</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-02">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-02-0.jpg" alt="Press de banco inclinado con mancuernas: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-02-1.jpg" alt="Press de banco inclinado con mancuernas: posición final" loading="lazy"></div>
       <div class="muscle-tag">Pecho superior</div>
       <div class="exercise-body">
         <div class="exercise-num">02 / PRESS INCLINADO</div>
@@ -467,11 +576,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-02" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-02"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">🦅</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-03">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-03-0.jpg" alt="Aperturas (flyes) en banco plano: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-03-1.jpg" alt="Aperturas (flyes) en banco plano: posición final" loading="lazy"></div>
       <div class="muscle-tag">Apertura</div>
       <div class="exercise-body">
         <div class="exercise-num">03 / APERTURAS</div>
@@ -484,15 +594,16 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-03" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-03"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque B — Bíceps</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    <div class="exercise-card" data-ex="gym-b-04">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-04-0.jpg" alt="Curl de bíceps en polea baja (barra EZ): posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-04-1.jpg" alt="Curl de bíceps en polea baja (barra EZ): posición final" loading="lazy"></div>
       <div class="muscle-tag">Bíceps</div>
       <div class="exercise-body">
         <div class="exercise-num">04 / CURL EN CABLE</div>
@@ -505,11 +616,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-04" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-04"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-05">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-05-0.jpg" alt="Curl concentrado en banco predicador: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-05-1.jpg" alt="Curl concentrado en banco predicador: posición final" loading="lazy"></div>
       <div class="muscle-tag">Bíceps largo</div>
       <div class="exercise-body">
         <div class="exercise-num">05 / CURL SCOTT</div>
@@ -522,15 +634,16 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-05" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-05"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque C — Tríceps</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    <div class="exercise-card" data-ex="gym-b-06">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-06-0.jpg" alt="Press tríceps en polea alta (cuerda): posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-06-1.jpg" alt="Press tríceps en polea alta (cuerda): posición final" loading="lazy"></div>
       <div class="muscle-tag">Tríceps</div>
       <div class="exercise-body">
         <div class="exercise-num">06 / PUSHDOWN EN CABLE</div>
@@ -543,11 +656,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-06" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-06"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">💪</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-07">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-07-0.jpg" alt="Extensión de tríceps sobre cabeza en cable: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-07-1.jpg" alt="Extensión de tríceps sobre cabeza en cable: posición final" loading="lazy"></div>
       <div class="muscle-tag">Tríceps largo</div>
       <div class="exercise-body">
         <div class="exercise-num">07 / EXTENSIÓN OVERHEAD</div>
@@ -560,15 +674,16 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-07" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-07"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque D — Tren inferior</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">🦵</div>
+    <div class="exercise-card" data-ex="gym-b-08">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-08-0.jpg" alt="Prensa de piernas (leg press): posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-08-1.jpg" alt="Prensa de piernas (leg press): posición final" loading="lazy"></div>
       <div class="muscle-tag">Cuáds / Glúteos</div>
       <div class="exercise-body">
         <div class="exercise-num">08 / PRENSA</div>
@@ -581,11 +696,12 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-08" min="0" max="999" step="5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-08"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">🦵</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-09">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-09-0.jpg" alt="Curl de isquiotibiales acostado: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-09-1.jpg" alt="Curl de isquiotibiales acostado: posición final" loading="lazy"></div>
       <div class="muscle-tag">Isquios</div>
       <div class="exercise-body">
         <div class="exercise-num">09 / CURL DE ISQUIOS</div>
@@ -598,46 +714,83 @@
           <input class="peso-input" type="number" placeholder="—" data-key="gym-b-09" min="0" max="999" step="2.5">
           <span class="peso-unit">kg</span>
           <span class="peso-saved">✓ guardado</span>
-        </div>
+        <div class="meta-line" data-meta="gym-b-09"></div>
       </div>
+    </div>
     </div>
   </div>
 
   <div class="section-label">Bloque E — Core</div>
   <div class="exercise-grid">
-    <div class="exercise-card">
-      <div class="ex-placeholder">⚙️</div>
+    <div class="exercise-card" data-ex="gym-b-10">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-10-0.jpg" alt="Ab wheel rollout: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-10-1.jpg" alt="Ab wheel rollout: posición final" loading="lazy"></div>
       <div class="muscle-tag">Recto abdominal</div>
       <div class="exercise-body">
         <div class="exercise-num">10 / RUEDA ABDOMINAL</div>
         <div class="exercise-name">Ab wheel rollout</div>
         <div class="exercise-machine">🔧 Rueda abdominal — Megatlon la tiene</div>
         <div class="exercise-sets"><span class="chip">3 series</span><span class="chip">8–12 reps</span><span class="chip b">45 seg descanso</span></div>
-        <div class="exercise-tip">De rodillas, rodá hacia adelante hasta casi tocar el suelo y volvé sin caer. Si no llegás al suelo, llegá hasta donde el core aguante sin colapsar la cadera.</div>
+        <div class="exercise-tip">De rodillas, rodá hacia adelante hasta casi tocar el suelo y volvé sin caer. Si no llegás al suelo, llegá hasta donde el core aguante sin colapsar la cadera.
+        <div class="meta-line" data-meta="gym-b-10"></div>
       </div>
     </div>
-    <div class="exercise-card">
-      <div class="ex-placeholder">🧱</div>
+    </div>
+    <div class="exercise-card" data-ex="gym-b-11">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/gym-b-11-0.jpg" alt="Plancha lateral isométrica: posición inicial" loading="lazy"><img class="f2" src="img/ejercicios/gym-b-11-1.jpg" alt="Plancha lateral isométrica: posición final" loading="lazy"></div>
       <div class="muscle-tag">Oblicuos</div>
       <div class="exercise-body">
         <div class="exercise-num">11 / PLANCHA LATERAL</div>
         <div class="exercise-name">Plancha lateral isométrica</div>
         <div class="exercise-machine">🔧 Mat / suelo</div>
         <div class="exercise-sets"><span class="chip">2 series</span><span class="chip g">30–40 seg / lado</span><span class="chip b">20 seg descanso</span></div>
-        <div class="exercise-tip">Define la línea lateral. Cuerpo recto, cadera arriba.</div>
+        <div class="exercise-tip">Define la línea lateral. Cuerpo recto, cadera arriba.
+        <div class="meta-line" data-meta="gym-b-11"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+
+  <div class="section-label">Cinta — 15 min (viernes)</div>
+  <div class="exercise-grid">
+    <div class="exercise-card" data-ex="cinta-15">
+      <div class="ex-media anim" title="Tocá para pausar"><img src="img/ejercicios/cinta-0.jpg" alt="Trote en cinta" loading="lazy"><img class="f2" src="img/ejercicios/cinta-1.jpg" alt="Trote en cinta" loading="lazy"></div>
+      <div class="muscle-tag">Aeróbico</div>
+      <div class="exercise-body">
+        <div class="exercise-num">CINTA / 5 + 10 MIN</div>
+        <div class="exercise-name">Trote en cinta: 5 min al entrar + 10 min al final</div>
+        <div class="exercise-machine">🔧 Cinta · reemplaza la bici de la entrada en calor</div>
+        <div class="exercise-sets"><span class="chip g">5 min suave</span><span class="chip g">10 min zona 2</span><span class="chip b">1% inclinación</span></div>
+        <div class="exercise-tip">Los primeros 5 min son la entrada en calor. Los 10 del final, a ritmo de charla. Anotá los km totales de los 15 min: es lo que vas a ir subiendo.</div>
+        <div class="peso-box">
+          <span class="peso-label">Distancia</span>
+          <input class="peso-input" type="number" placeholder="—" data-key="cinta-15" min="0" max="10" step="0.1">
+          <span class="peso-unit">km en 15'</span>
+          <span class="peso-saved">✓ guardado</span>
+        </div>
+        <div class="meta-line" data-meta="cinta-15"></div>
       </div>
     </div>
   </div>
 
   <div class="tips-box" style="border-left-color:var(--accent2)">
+    <div class="tips-title" style="color:var(--accent2)">⏱ Cómo entran los 15 min de cinta sin sumar tiempo</div>
+    <ul class="tips-list">
+      <li>La bici de la entrada en calor pasa a ser cinta: 5 min.</li>
+      <li>Bíceps y tríceps en superseries: curl en polea + pushdown, y Scott + extensión overhead. Ahorrás ~8 min.</li>
+      <li>Core intercalado: rueda abdominal entre series de prensa y plancha lateral entre series de curl de isquios.</li>
+      <li>Ese tiempo ganado son los 10 min de cinta del final.</li>
+    </ul>
+  </div>
+
+  <div class="tips-box" style="border-left-color:var(--accent2)">
     <div class="tips-title" style="color:var(--accent2)">📋 Tiempo total — GYM B</div>
     <ul class="tips-list">
-      <li>Entrada en calor: 5 min</li>
+      <li>Cinta entrada en calor: 5 min</li>
       <li>Bloque A (pecho): ~16 min</li>
-      <li>Bloque B (bíceps): ~10 min</li>
-      <li>Bloque C (tríceps): ~10 min</li>
-      <li>Bloque D (piernas): ~12 min</li>
-      <li>Bloque E (core): ~7 min</li>
+      <li>Brazos en superseries: ~12 min</li>
+      <li>Piernas con core intercalado: ~13 min</li>
+      <li>Cinta final: 10 min</li>
       <li>Total: <strong style="color:var(--accent2)">~55 minutos</strong></li>
     </ul>
   </div>
@@ -678,6 +831,7 @@
   </div>
 </div>
 
+<div class="credits">Fotos de ejercicios: <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener">Free Exercise DB</a> (dominio público).</div>
 <div style="height:60px"></div>
 </div>
 
@@ -725,6 +879,186 @@ setTimeout(() => {
 }, 100);
 
 loadPesos();
+</script>
+<script>
+// ===== Objetivos y proyección (orientativos) =====
+// Usa los pesos que ya guardás (claves "peso_..."), sin tocarlos.
+// Claves nuevas: plan_inicio, plan_base_<ejercicio>, hist_<ejercicio>.
+(function () {
+  const EX = {
+    'gym-a-01': { n: 'Jalón frontal en polea alta', t: 'esp', g: 'a' },
+    'gym-a-02': { n: 'Remo sentado en polea baja', t: 'esp', g: 'a' },
+    'gym-a-03': { n: 'Face pull con cuerda', t: 'iso', g: 'a' },
+    'gym-a-04': { n: 'Press militar', t: 'comp', g: 'a' },
+    'gym-a-05': { n: 'Elevaciones laterales en cable', t: 'iso', g: 'a' },
+    'gym-a-07': { n: 'Pallof press', t: 'iso', g: 'a' },
+    'gym-b-01': { n: 'Press de banco plano', t: 'comp', g: 'b' },
+    'gym-b-02': { n: 'Press inclinado con mancuernas', t: 'comp', g: 'b' },
+    'gym-b-03': { n: 'Aperturas en banco plano', t: 'iso', g: 'b' },
+    'gym-b-04': { n: 'Curl de bíceps en polea', t: 'iso', g: 'b' },
+    'gym-b-05': { n: 'Curl en banco Scott', t: 'iso', g: 'b' },
+    'gym-b-06': { n: 'Pushdown de tríceps con cuerda', t: 'iso', g: 'b' },
+    'gym-b-07': { n: 'Extensión de tríceps sobre cabeza', t: 'iso', g: 'b' },
+    'gym-b-08': { n: 'Prensa de piernas', t: 'pierna', g: 'b' },
+    'gym-b-09': { n: 'Curl de isquios acostado', t: 'iso', g: 'b' },
+    'cinta-15': { n: 'Cinta: km en 15 min', t: 'cinta', g: 'otros', u: 'km' }
+  };
+  // Suba esperada sobre la carga inicial a 4, 8 y 12 semanas (cada grupo 1 vez por semana).
+  // Espalda y prensa un poco más: es tu foco y son ejercicios grandes.
+  const RATES = {
+    esp: [0.05, 0.10, 0.15],
+    pierna: [0.05, 0.10, 0.15],
+    comp: [0.04, 0.08, 0.12],
+    iso: [0.03, 0.06, 0.10],
+    cinta: [0.04, 0.08, 0.12]
+  };
+  const FIJOS = [
+    { k: 'gym-a-06', n: 'Plancha frontal', img: 'img/ejercicios/gym-a-06-1.jpg', hoy: '3×40–60 s', m: ['3×60 s', '3×75 s', '3×90 s'] },
+    { k: 'gym-b-10', n: 'Rueda abdominal', img: 'img/ejercicios/gym-b-10-0.jpg', hoy: '3×8–12', m: ['3×12', '3×12 con pausa adelante', '3×15'] },
+    { k: 'gym-b-11', n: 'Plancha lateral', img: 'img/ejercicios/gym-b-11-0.jpg', hoy: '2×30–40 s/lado', m: ['2×45 s/lado', '3×45 s/lado', '3×60 s/lado'] },
+    { k: 'trote', n: 'Trotes cortos (mar y mié)', emoji: '🏃', hoy: '~10–15 min', m: ['Sin parar, a ritmo de charla', 'Un poco más rápido, mismo recorrido', 'Si un día te sobra tiempo, 20 min'] },
+    { k: 'frecuencia', n: 'Constancia en el gym', emoji: '📅', hoy: '1–2 veces por semana', m: ['2 veces en 3 de 4 semanas', '2 veces en 6 de 8 semanas', '2 veces en 9 de 12 semanas'] }
+  ];
+
+  const DAY = 86400000;
+  const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  const parseISO = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const ddmm = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+  const fmt = (n, k) => {
+    const dec = k === 'cinta-15' ? 1 : (Math.round(n) === n ? 0 : 1);
+    return n.toLocaleString('es-AR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  };
+  const getJSON = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+  const setJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+  const pesoActual = (k) => {
+    const v = localStorage.getItem('peso_' + k);
+    if (v === null || v === '') return null;
+    const n = parseFloat(v);
+    return isFinite(n) && n > 0 ? n : null;
+  };
+  const step = (k, base) => k === 'gym-b-08' ? 5 : k === 'cinta-15' ? 0.1 : base < 10 ? 1 : 2.5;
+  const R = (x, inc) => Math.round(Math.round(x / inc) * inc * 10) / 10;
+
+  function metas(k, base) {
+    const r = RATES[EX[k].t], inc = step(k, base);
+    const t1 = Math.max(base, R(base * (1 + r[0]), inc));
+    const t2 = Math.max(t1, R(base * (1 + r[1]), inc), R(base + inc, inc));
+    const t3 = Math.max(t2, R(base * (1 + r[2]), inc));
+    return [t1, t2, t3];
+  }
+
+  function inicio() {
+    let f = localStorage.getItem('plan_inicio');
+    if (!f) { f = hoyISO(); localStorage.setItem('plan_inicio', f); }
+    return f;
+  }
+
+  function registrar(k, kg) {
+    if (!getJSON('plan_base_' + k)) setJSON('plan_base_' + k, { kg: kg, f: hoyISO() });
+    const h = getJSON('hist_' + k) || [];
+    const f = hoyISO();
+    if (h.length && h[h.length - 1].f === f) h[h.length - 1].kg = kg; else h.push({ f: f, kg: kg });
+    setJSON('hist_' + k, h.slice(-60));
+  }
+
+  function semanaActual() {
+    const ini = parseISO(inicio());
+    return Math.floor((parseISO(hoyISO()) - ini) / DAY / 7) + 1;
+  }
+
+  function renderStatus() {
+    const ini = parseISO(inicio());
+    const w = semanaActual();
+    const box = document.getElementById('goal-status');
+    if (!box) return;
+    const chk = (lbl, sem) => {
+      const d = new Date(ini.getTime() + sem * 7 * DAY);
+      const now = (sem === 4 && w <= 4) || (sem === 8 && w > 4 && w <= 8) || (sem === 12 && w > 8);
+      return `<div class="goal-chk${now ? ' now' : ''}"><div class="gc-t">${lbl}</div><div class="gc-s">${ddmm(d)}</div></div>`;
+    };
+    box.innerHTML =
+      `<div class="goal-chk"><div class="gc-t">SEM ${Math.min(w, 12)}${w > 12 ? '+' : ''} / 12</div><div class="gc-s">Arrancaste el ${ddmm(ini)}</div></div>` +
+      chk('4 SEM', 4) + chk('8 SEM', 8) + chk('12 SEM', 12);
+  }
+
+  function filaPeso(k) {
+    const ex = EX[k];
+    const u = ex.u || 'kg';
+    const img = `<img src="img/ejercicios/${k}-0.jpg" alt="" loading="lazy">`;
+    const hoy = pesoActual(k);
+    const base = getJSON('plan_base_' + k);
+    if (hoy === null || !base) {
+      return `<div class="goal-row">${img}<div><div class="goal-name">${ex.n}</div><div class="goal-empty">Cargá tu ${k === 'cinta-15' ? 'distancia' : 'carga'} en el ejercicio y acá aparece tu meta a 4, 8 y 12 semanas.</div></div></div>`;
+    }
+    const m = metas(k, base.kg);
+    const pct = m[2] > base.kg ? Math.max(0, Math.min(1, (hoy - base.kg) / (m[2] - base.kg))) : 1;
+    const gs = (lbl, v) => `<span class="gs${hoy >= v ? ' ok' : ''}">${lbl} <b>${fmt(v, k)}</b>${hoy >= v ? ' ✓' : ''}</span>`;
+    const desde = base.f !== inicio() ? ` · desde ${ddmm(parseISO(base.f))}` : '';
+    return `<div class="goal-row">${img}<div><div class="goal-name">${ex.n}</div>
+      <div class="goal-steps"><span class="gs">Inicio <b>${fmt(base.kg, k)}</b></span><span class="gs hoy">Hoy <b>${fmt(hoy, k)}</b></span>${gs('4 sem', m[0])}${gs('8 sem', m[1])}${gs('12 sem', m[2])}<span class="gs">${u}${desde}</span></div>
+      <div class="meta-bar"><span style="width:${Math.round(pct * 100)}%"></span></div></div></div>`;
+  }
+
+  function filaFija(o) {
+    const img = o.img ? `<img src="${o.img}" alt="" loading="lazy">` : `<div style="width:56px;height:56px;border-radius:8px;background:var(--dark);display:flex;align-items:center;justify-content:center;font-size:26px">${o.emoji}</div>`;
+    return `<div class="goal-row">${img}<div><div class="goal-name">${o.n}</div>
+      <div class="goal-steps"><span class="gs hoy">Hoy <b>${o.hoy}</b></span><span class="gs">4 sem <b>${o.m[0]}</b></span><span class="gs">8 sem <b>${o.m[1]}</b></span><span class="gs">12 sem <b>${o.m[2]}</b></span></div></div></div>`;
+  }
+
+  function renderObjetivos() {
+    renderStatus();
+    const by = { a: [], b: [], otros: [] };
+    Object.keys(EX).forEach(k => by[EX[k].g].push(filaPeso(k)));
+    FIJOS.forEach(o => by[o.k.startsWith('gym-a') ? 'a' : o.k.startsWith('gym-b') ? 'b' : 'otros'].push(filaFija(o)));
+    ['a', 'b', 'otros'].forEach(g => { const el = document.getElementById('goals-' + g); if (el) el.innerHTML = by[g].join(''); });
+  }
+
+  function renderMetaCards() {
+    document.querySelectorAll('.meta-line').forEach(el => {
+      const k = el.dataset.meta;
+      const fijo = FIJOS.find(o => o.k === k);
+      if (fijo) { el.innerHTML = `🎯 Meta: 4 sem <b>${fijo.m[0]}</b> · 8 sem <b>${fijo.m[1]}</b> · 12 sem <b>${fijo.m[2]}</b>`; return; }
+      if (!EX[k]) return;
+      const hoy = pesoActual(k), base = getJSON('plan_base_' + k);
+      if (hoy === null || !base) { el.innerHTML = '🎯 Cargá el dato y te calculo la meta a 4, 8 y 12 semanas.'; return; }
+      const m = metas(k, base.kg), u = EX[k].u || 'kg';
+      const pct = m[2] > base.kg ? Math.max(0, Math.min(1, (hoy - base.kg) / (m[2] - base.kg))) : 1;
+      el.innerHTML = `🎯 Meta: 4 sem <b>${fmt(m[0], k)}</b> · 8 sem <b>${fmt(m[1], k)}</b> · 12 sem <b>${fmt(m[2], k)}</b> ${u}` +
+        `<div class="meta-bar"><span style="width:${Math.round(pct * 100)}%"></span></div>`;
+    });
+  }
+
+  function renderTodo() { renderObjetivos(); renderMetaCards(); }
+
+  window.resetPlan = function () {
+    if (!confirm('¿Arrancar un plan nuevo de 12 semanas tomando tus pesos de hoy como punto de partida? Tus pesos y el historial no se borran.')) return;
+    const f = hoyISO();
+    localStorage.setItem('plan_inicio', f);
+    Object.keys(EX).forEach(k => { const v = pesoActual(k); if (v !== null) setJSON('plan_base_' + k, { kg: v, f: f }); });
+    renderTodo();
+  };
+
+  // Primera vez: los pesos que ya tenés cargados son el punto de partida.
+  inicio();
+  Object.keys(EX).forEach(k => { const v = pesoActual(k); if (v !== null && !getJSON('plan_base_' + k)) registrar(k, v); });
+
+  // Al cambiar un peso: historial, sincronizar campos repetidos y recalcular.
+  document.querySelectorAll('.peso-input').forEach(input => {
+    input.addEventListener('change', function () {
+      const k = this.dataset.key;
+      document.querySelectorAll('.peso-input[data-key="' + k + '"]').forEach(o => { if (o !== this) o.value = this.value; });
+      const v = pesoActual(k);
+      if (v !== null && EX[k]) registrar(k, v);
+      renderTodo();
+    });
+  });
+
+  // Tocar la foto pausa / reanuda el movimiento.
+  document.querySelectorAll('.ex-media.anim').forEach(m => m.addEventListener('click', () => m.classList.toggle('paused')));
+
+  renderTodo();
+})();
+
 </script>
 
 
